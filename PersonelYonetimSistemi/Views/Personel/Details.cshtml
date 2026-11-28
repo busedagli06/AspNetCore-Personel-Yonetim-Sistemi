@@ -1,0 +1,44 @@
+﻿@using System.Globalization
+@model PersonelYonetimSistemi.Models.Personel
+
+@{
+    ViewData["Title"] = "Personel Detayları";
+    var trCulture = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 680px;">
+    <div class="card-header bg-primary text-white rounded-top-4 py-3">
+        <h4 class="mb-0">Personel Detayları</h4>
+    </div>
+
+    <div class="card-body p-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-4 text-secondary">Personel No</dt>
+            <dd class="col-sm-8">@Model.Id</dd>
+
+            <dt class="col-sm-4 text-secondary">Ad Soyad</dt>
+            <dd class="col-sm-8 fw-semibold">@Model.Ad @Model.Soyad</dd>
+
+            <dt class="col-sm-4 text-secondary">E-posta</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+
+            <dt class="col-sm-4 text-secondary">Departman</dt>
+            <dd class="col-sm-8">@Model.Departman</dd>
+
+            <dt class="col-sm-4 text-secondary">Pozisyon</dt>
+            <dd class="col-sm-8">@Model.Pozisyon</dd>
+
+            <dt class="col-sm-4 text-secondary">Maaş</dt>
+            <dd class="col-sm-8">@Model.Maas.ToString("N2", trCulture) ₺</dd>
+
+            <dt class="col-sm-4 text-secondary">İşe Giriş Tarihi</dt>
+            <dd class="col-sm-8">@Model.IseGirisTarihi.ToString("dd.MM.yyyy", trCulture)</dd>
+        </dl>
+
+        <div class="mt-4 d-flex gap-2">
+            <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Sil</a>
+        </div>
+    </div>
+</div>

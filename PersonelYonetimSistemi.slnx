@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PersonelYonetimSistemi/PersonelYonetimSistemi.csproj" />
+  <Project Path="PersonelYonetimSistemi.Tests/PersonelYonetimSistemi.Tests.csproj" />
+</Solution>

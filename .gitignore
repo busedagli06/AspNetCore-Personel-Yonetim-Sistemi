@@ -1,0 +1,44 @@
+## Visual Studio & .NET
+.vs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+## Publish & Build Outputs
+publish/
+artifacts/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+## Local SQLite Databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## User Secrets & Local Configs
+appsettings.Local.json
+secrets.json
+
+## OS & Editor Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

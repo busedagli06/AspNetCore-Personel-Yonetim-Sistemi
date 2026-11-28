@@ -1,0 +1,100 @@
+﻿@using System.Globalization
+@model IEnumerable<PersonelYonetimSistemi.Models.Personel>
+
+@{
+    ViewData["Title"] = "Personel Listesi";
+    var trCulture = CultureInfo.GetCultureInfo("tr-TR");
+    var arama = ViewBag.Arama as string;
+    var seciliDepartman = ViewBag.Departman as string;
+    var departmanlar = ViewBag.Departmanlar as IEnumerable<string> ?? Enumerable.Empty<string>();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="mb-0 fw-bold">Personel Listesi</h2>
+        <small class="text-muted">Toplam @Model.Count() kayıt listeleniyor</small>
+    </div>
+
+    <a asp-action="Create" class="btn btn-success shadow-sm">
+        + Yeni Personel Ekle
+    </a>
+</div>
+
+<form asp-action="Index" method="get" class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label for="arama" class="form-label small fw-semibold text-secondary">Arama</label>
+                <input id="arama"
+                       name="arama"
+                       value="@arama"
+                       class="form-control"
+                       placeholder="Ad, soyad, e-posta veya pozisyon ara..." />
+            </div>
+
+            <div class="col-md-4">
+                <label for="departman" class="form-label small fw-semibold text-secondary">Departman</label>
+                <select id="departman" name="departman" class="form-select">
+                    <option value="">Tüm Departmanlar</option>
+                    @foreach (var dep in departmanlar)
+                    {
+                        <option value="@dep" selected="@(dep == seciliDepartman)">@dep</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">Filtrele</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info shadow-sm rounded-4">
+        Arama kriterlerinize uygun personel kaydı bulunamadı.
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>E-posta</th>
+                        <th>Departman</th>
+                        <th>Pozisyon</th>
+                        <th>Maaş</th>
+                        <th>İşe Giriş</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var personel in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@personel.Ad @personel.Soyad</td>
+                            <td>@personel.Email</td>
+                            <td><span class="badge bg-primary-subtle text-primary-emphasis">@personel.Departman</span></td>
+                            <td>@personel.Pozisyon</td>
+                            <td>@personel.Maas.ToString("N2", trCulture) ₺</td>
+                            <td>@personel.IseGirisTarihi.ToString("dd.MM.yyyy", trCulture)</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Details" asp-route-id="@personel.Id"
+                                   class="btn btn-info btn-sm text-white">Detay</a>
+                                <a asp-action="Edit" asp-route-id="@personel.Id"
+                                   class="btn btn-warning btn-sm">Düzenle</a>
+                                <a asp-action="Delete" asp-route-id="@personel.Id"
+                                   class="btn btn-danger btn-sm">Sil</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

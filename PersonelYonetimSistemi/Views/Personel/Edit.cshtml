@@ -1,0 +1,27 @@
+﻿@model PersonelYonetimSistemi.Models.Personel
+
+@{
+    ViewData["Title"] = "Personel Düzenle";
+}
+
+<div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 820px;">
+    <div class="card-header bg-warning rounded-top-4 py-3">
+        <h4 class="mb-0">Personel Bilgilerini Düzenle</h4>
+    </div>
+
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <partial name="_PersonelFormFields" model="Model" />
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Güncelle</button>
+                <a asp-action="Index" class="btn btn-secondary">Geri</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

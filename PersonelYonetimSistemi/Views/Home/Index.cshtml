@@ -1,0 +1,102 @@
+﻿@using System.Globalization
+@model PersonelYonetimSistemi.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var trCulture = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<div class="p-5 mb-4 rounded-4 text-white shadow"
+     style="background: linear-gradient(135deg, #173b70, #3978d4);">
+    <div class="container-fluid py-3">
+        <span class="badge bg-light text-primary mb-3">PERSONEL YÖNETİM SİSTEMİ</span>
+
+        <h1 class="display-5 fw-bold">Personel Yönetimine Hoş Geldiniz</h1>
+
+        <p class="fs-5 mt-3">
+            Personel kayıtlarınızı tek bir yerden kolayca yönetin.
+            Ekleme, listeleme, arama, güncelleme ve silme işlemlerini gerçekleştirin.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a asp-controller="Personel"
+               asp-action="Index"
+               class="btn btn-light btn-lg text-primary fw-bold shadow-sm">
+                Personel Listesine Git →
+            </a>
+            <a asp-controller="Personel"
+               asp-action="Create"
+               class="btn btn-outline-light btn-lg fw-semibold">
+                + Yeni Personel Ekle
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <div class="text-secondary small text-uppercase fw-semibold">Toplam Personel</div>
+                <div class="display-6 fw-bold text-primary mt-1">@Model.ToplamPersonel</div>
+                <div class="text-muted small mt-1">Sistemde kayıtlı aktif çalışan</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <div class="text-secondary small text-uppercase fw-semibold">Departman Sayısı</div>
+                <div class="display-6 fw-bold text-success mt-1">@Model.DepartmanSayisi</div>
+                <div class="text-muted small mt-1">Aktif organizasyon birimi</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <div class="text-secondary small text-uppercase fw-semibold">Ortalama Maaş</div>
+                <div class="display-6 fw-bold text-dark mt-1">@Model.OrtalamaMaas.ToString("N2", trCulture) ₺</div>
+                <div class="text-muted small mt-1">Kayıtlı personellerin ortalaması</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <div class="fs-1">👥</div>
+                <h4 class="fw-bold mt-2">Personel Listesi</h4>
+                <p class="text-secondary">Kayıtlı personelleri görüntüleyin, arayın ve departmana göre filtreleyin.</p>
+                <a asp-controller="Personel" asp-action="Index"
+                   class="btn btn-primary">Listeyi Gör</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <div class="fs-1">➕</div>
+                <h4 class="fw-bold mt-2">Yeni Personel</h4>
+                <p class="text-secondary">Doğrulama kontrolleri ile sisteme yeni personel kaydı ekleyin.</p>
+                <a asp-controller="Personel" asp-action="Create"
+                   class="btn btn-success">Personel Ekle</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <div class="fs-1">🗂️</div>
+                <h4 class="fw-bold mt-2">Kayıt Yönetimi</h4>
+                <p class="text-secondary">Personel detaylarını inceleyin, güncelleyin veya güvenli şekilde silin.</p>
+                <a asp-controller="Personel" asp-action="Index"
+                   class="btn btn-dark">Kayıtları Yönet</a>
+            </div>
+        </div>
+    </div>
+</div>

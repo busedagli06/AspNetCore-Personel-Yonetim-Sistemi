@@ -1,0 +1,37 @@
+﻿@using System.Globalization
+@model PersonelYonetimSistemi.Models.Personel
+
+@{
+    ViewData["Title"] = "Personel Sil";
+    var trCulture = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 640px;">
+    <div class="card-header bg-danger text-white rounded-top-4 py-3">
+        <h4 class="mb-0">Personel Kaydını Sil</h4>
+    </div>
+
+    <div class="card-body p-4">
+        <p class="fs-5">Bu personeli silmek istediğinize emin misiniz?</p>
+
+        <dl class="row mb-4">
+            <dt class="col-sm-4 text-secondary">Ad Soyad</dt>
+            <dd class="col-sm-8 fw-semibold">@Model.Ad @Model.Soyad</dd>
+
+            <dt class="col-sm-4 text-secondary">E-posta</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+
+            <dt class="col-sm-4 text-secondary">Departman / Pozisyon</dt>
+            <dd class="col-sm-8">@Model.Departman - @Model.Pozisyon</dd>
+
+            <dt class="col-sm-4 text-secondary">Maaş</dt>
+            <dd class="col-sm-8">@Model.Maas.ToString("N2", trCulture) ₺</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post" class="d-flex gap-2">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>

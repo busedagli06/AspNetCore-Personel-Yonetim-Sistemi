@@ -1,0 +1,54 @@
+@using System.Globalization
+@model PersonelYonetimSistemi.Models.Personel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Ad" class="form-label fw-semibold"></label>
+        <input asp-for="Ad" class="form-control" placeholder="Örn: Ahmet" />
+        <span asp-validation-for="Ad" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Soyad" class="form-label fw-semibold"></label>
+        <input asp-for="Soyad" class="form-control" placeholder="Örn: Yılmaz" />
+        <span asp-validation-for="Soyad" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label fw-semibold"></label>
+        <input asp-for="Email" type="email" class="form-control" placeholder="ornek@firma.com" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Departman" class="form-label fw-semibold"></label>
+        <input asp-for="Departman" class="form-control" placeholder="Örn: Yazılım Geliştirme" />
+        <span asp-validation-for="Departman" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Pozisyon" class="form-label fw-semibold"></label>
+        <input asp-for="Pozisyon" class="form-control" placeholder="Örn: Junior .NET Developer" />
+        <span asp-validation-for="Pozisyon" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Maas" class="form-label fw-semibold"></label>
+        <input asp-for="Maas"
+               type="number"
+               step="0.01"
+               min="0"
+               value="@(Model.Id == 0 && Model.Maas == 0 ? string.Empty : Model.Maas.ToString("0.##", CultureInfo.InvariantCulture))"
+               class="form-control"
+               placeholder="45000" />
+        <span asp-validation-for="Maas" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="IseGirisTarihi" class="form-label fw-semibold"></label>
+        <input asp-for="IseGirisTarihi" type="date" class="form-control" />
+        <span asp-validation-for="IseGirisTarihi" class="text-danger small"></span>
+    </div>
+</div>
