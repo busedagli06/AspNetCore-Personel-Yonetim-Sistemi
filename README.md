@@ -53,6 +53,19 @@ PersonelYonetimSistemi/
    ```
    > Uygulama ilk açılışta `personeller.db` SQLite veritabanını otomatik oluşturur ve örnek verileri yükler.
 
+## Ekran Görüntüleri
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Personel Listesi
+![Personel Listesi](screenshots/personel-listesi.png)
+
+### Personel Ekleme
+![Personel Formu](screenshots/personel-formu.png)
+
+### Personel Detay
+![Personel Detay](screenshots/personel-detay.png)
 3. Testleri çalıştırın:
    ```bash
    dotnet test
